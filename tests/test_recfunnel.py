@@ -10,7 +10,7 @@ from recfunnel.cli import distill
 from recfunnel.demo import generate_demo
 from recfunnel.io import read_csv
 from recfunnel.model import DistilledLinearRanker
-from recfunnel.replay import replay_same_budget
+from recfunnel.replay import audit_replay_invariants, replay_same_budget
 from recfunnel.schema import validate
 
 
@@ -50,6 +50,11 @@ class RecFunnelTests(unittest.TestCase):
     def test_replay_preserves_per_request_budgets(self):
         _, rows = self.sample()
         model = DistilledLinearRanker().fit([r for r in rows if r["split"] == "train" and r["kept_recall"] == "1"], epochs=3)
+        # Make score order disagree with the logged recall set. A valid replay
+        # must still freeze the exact logged survivors.
+        for row in rows:
+            if row["request_id"] == "r00000":
+                row["recall_score"] = "999" if row["kept_recall"] == "0" else "-999"
         replayed = replay_same_budget(rows, model)
 
         def budgets(data):
@@ -60,6 +65,11 @@ class RecFunnelTests(unittest.TestCase):
             return dict(grouped)
 
         self.assertEqual(budgets(rows), budgets(replayed))
+        audit = audit_replay_invariants(rows, replayed)
+        self.assertTrue(audit["same_recall_set_per_request"])
+        self.assertTrue(audit["same_candidate_universe_per_request"])
+        self.assertTrue(audit["same_budget_per_request"])
+        self.assertEqual(audit["violation_count"], 0)
 
     def test_distillation_improves_rank_teacher_retention(self):
         path, _ = self.sample(requests=90)
@@ -73,7 +83,8 @@ class RecFunnelTests(unittest.TestCase):
         path, _ = self.sample(requests=60)
         distill(str(path), str(self.root / "out"), 5, 6, 0.7)
         data = json.loads((self.root / "out" / "comparison.json").read_text())
-        self.assertEqual(data["schema_version"], "1.0")
+        self.assertEqual(data["schema_version"], "1.1")
+        self.assertTrue(data["invariants"]["same_recall_set_per_request"])
         self.assertIn("fresh_rank_utility_recall", data["metrics"])
 
 

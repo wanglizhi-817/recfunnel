@@ -8,7 +8,7 @@ from .attribution import diagnose_funnel
 from .demo import generate_demo
 from .io import read_csv, write_csv
 from .model import DistilledLinearRanker
-from .replay import replay_same_budget
+from .replay import audit_replay_invariants, replay_same_budget
 from .report import comparison, write_html, write_json
 from .schema import validate
 
@@ -50,7 +50,7 @@ def distill(input_path: str, output_dir: str, teacher_k: int, epochs: int, alpha
     write_json(out / "repaired.json", repaired_result)
     write_html(out / "baseline.html", baseline_result, "RecFunnel baseline")
     write_html(out / "repaired.html", repaired_result, "RecFunnel repaired")
-    result = comparison(baseline_result, repaired_result)
+    result = comparison(baseline_result, repaired_result, audit_replay_invariants(evaluation, repaired))
     write_json(out / "comparison.json", result)
     return result
 

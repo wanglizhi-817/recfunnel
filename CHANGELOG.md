@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-12-03
+
+- Freeze the exact logged recall survivor set during pre-rank repair replay
+- Add request-level candidate-universe, recall-set and stage-budget invariant audits
+- Require strict per-request invariants before reporting `same_budget_verified=true`
+
 ## 0.1.0 — 2026-12-03
 
 - Full-flow schema and stage-nesting validation

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recfunnel"
-version = "0.1.0"
+version = "0.1.1"
 description = "Find where relevance dies. Fix the stage that killed it."
 readme = "README.md"
 requires-python = ">=3.10"

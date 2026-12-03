@@ -41,7 +41,9 @@ def write_html(path: str | Path, diagnosis: Mapping[str, object], title: str = "
     return target
 
 
-def comparison(baseline: Mapping[str, object], repaired: Mapping[str, object]) -> dict[str, object]:
+def comparison(
+    baseline: Mapping[str, object], repaired: Mapping[str, object], invariants: Mapping[str, object] | None = None
+) -> dict[str, object]:
     metrics = {}
     for stage in ("prerank", "rank"):
         metrics[stage] = {}
@@ -53,8 +55,15 @@ def comparison(baseline: Mapping[str, object], repaired: Mapping[str, object]) -
         before = float(baseline["cohorts"][cohort]["stages"]["rank"]["utility_recall"])
         after = float(repaired["cohorts"][cohort]["stages"]["rank"]["utility_recall"])
         metrics[f"{cohort}_rank_utility_recall"] = {"baseline": before, "repaired": after, "absolute_delta": after - before}
-    counts_equal = all(
+    aggregate_counts_equal = all(
         baseline["stages"][stage]["candidates"] == repaired["stages"][stage]["candidates"]
         for stage in ("recall", "prerank", "rank")
     )
-    return {"schema_version": "1.0", "same_budget_verified": counts_equal, "metrics": metrics}
+    strict = bool(invariants and invariants.get("same_budget_per_request") and invariants.get("same_recall_set_per_request") and invariants.get("same_candidate_universe_per_request"))
+    return {
+        "schema_version": "1.1",
+        "same_budget_verified": strict,
+        "aggregate_counts_equal": aggregate_counts_equal,
+        "invariants": dict(invariants or {}),
+        "metrics": metrics,
+    }
