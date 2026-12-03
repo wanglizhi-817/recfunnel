@@ -1,0 +1,594 @@
+{
+  "schema_version": "1.0",
+  "summary": {
+    "rows": 5040,
+    "requests": 72,
+    "users": 72,
+    "items": 5040,
+    "teacher_k": 5
+  },
+  "stages": {
+    "candidate": {
+      "candidates": 5040,
+      "candidates_per_request": 70,
+      "positives": 1206,
+      "positive_recall": 1.0,
+      "utility_mass": 2024.728028,
+      "utility_recall": 1.0,
+      "teacher_topk_retention": 1.0
+    },
+    "recall": {
+      "candidates": 3240,
+      "candidates_per_request": 45,
+      "positives": 1066,
+      "positive_recall": 0.8839137645107794,
+      "utility_mass": 1700.5803120000005,
+      "utility_recall": 0.8399055519964386,
+      "teacher_topk_retention": 0.9916666666666667,
+      "conditional_positive_survival": 0.8839137645107794,
+      "conditional_utility_survival": 0.8399055519964386,
+      "attributed_utility_loss": 324.1477159999995,
+      "attributed_loss_share": 0.16009444800356143
+    },
+    "prerank": {
+      "candidates": 1152,
+      "candidates_per_request": 16,
+      "positives": 679,
+      "positive_recall": 0.5630182421227198,
+      "utility_mass": 969.1918549999986,
+      "utility_recall": 0.47867755155113534,
+      "teacher_topk_retention": 0.9916666666666667,
+      "conditional_positive_survival": 0.6369606003752345,
+      "conditional_utility_survival": 0.569918308568539,
+      "attributed_utility_loss": 731.388457000002,
+      "attributed_loss_share": 0.36122800044530323
+    },
+    "rank": {
+      "candidates": 432,
+      "candidates_per_request": 6,
+      "positives": 314,
+      "positive_recall": 0.2603648424543947,
+      "utility_mass": 435.737628,
+      "utility_recall": 0.2152079795282016,
+      "teacher_topk_retention": 0.9805555555555555,
+      "conditional_positive_survival": 0.46244477172312226,
+      "conditional_utility_survival": 0.44958861937608896,
+      "attributed_utility_loss": 533.4542269999986,
+      "attributed_loss_share": 0.26346957202293375
+    }
+  },
+  "cohorts": {
+    "fresh": {
+      "rows": 1694,
+      "stages": {
+        "candidate": {
+          "candidates": 1694,
+          "candidates_per_request": 23.52777777777778,
+          "positives": 447,
+          "positive_recall": 1.0,
+          "utility_mass": 776.1548669999994,
+          "utility_recall": 1.0,
+          "teacher_topk_retention": 1.0
+        },
+        "recall": {
+          "candidates": 1182,
+          "candidates_per_request": 16.416666666666668,
+          "positives": 404,
+          "positive_recall": 0.9038031319910514,
+          "utility_mass": 677.2089019999996,
+          "utility_recall": 0.8725177548876984,
+          "teacher_topk_retention": 0.9805555555555555
+        },
+        "prerank": {
+          "candidates": 421,
+          "candidates_per_request": 5.847222222222222,
+          "positives": 257,
+          "positive_recall": 0.5749440715883669,
+          "utility_mass": 384.652338,
+          "utility_recall": 0.49558709782592947,
+          "teacher_topk_retention": 0.9138888888888889
+        },
+        "rank": {
+          "candidates": 181,
+          "candidates_per_request": 2.513888888888889,
+          "positives": 133,
+          "positive_recall": 0.2975391498881432,
+          "utility_mass": 194.55325399999998,
+          "utility_recall": 0.25066293116474153,
+          "teacher_topk_retention": 0.5027777777777778
+        }
+      }
+    },
+    "tail": {
+      "rows": 1086,
+      "stages": {
+        "candidate": {
+          "candidates": 1086,
+          "candidates_per_request": 15.083333333333334,
+          "positives": 195,
+          "positive_recall": 1.0,
+          "utility_mass": 348.22320999999954,
+          "utility_recall": 1.0,
+          "teacher_topk_retention": 1.0
+        },
+        "recall": {
+          "candidates": 328,
+          "candidates_per_request": 4.555555555555555,
+          "positives": 121,
+          "positive_recall": 0.6205128205128205,
+          "utility_mass": 185.38691100000005,
+          "utility_recall": 0.5323795361027207,
+          "teacher_topk_retention": 0.6555555555555556
+        },
+        "prerank": {
+          "candidates": 146,
+          "candidates_per_request": 2.0277777777777777,
+          "positives": 84,
+          "positive_recall": 0.4307692307692308,
+          "utility_mass": 117.54084100000006,
+          "utility_recall": 0.33754453357661085,
+          "teacher_topk_retention": 0.4
+        },
+        "rank": {
+          "candidates": 43,
+          "candidates_per_request": 0.5972222222222222,
+          "positives": 33,
+          "positive_recall": 0.16923076923076924,
+          "utility_mass": 43.17066300000001,
+          "utility_recall": 0.12397411131785291,
+          "teacher_topk_retention": 0.11944444444444445
+        }
+      }
+    },
+    "high_value": {
+      "rows": 1009,
+      "stages": {
+        "candidate": {
+          "candidates": 1009,
+          "candidates_per_request": 14.01388888888889,
+          "positives": 1009,
+          "positive_recall": 1.0,
+          "utility_mass": 1111.860093999998,
+          "utility_recall": 1.0,
+          "teacher_topk_retention": 1.0
+        },
+        "recall": {
+          "candidates": 940,
+          "candidates_per_request": 13.055555555555555,
+          "positives": 940,
+          "positive_recall": 0.931615460852329,
+          "utility_mass": 1042.4994949999982,
+          "utility_recall": 0.9376175119744877,
+          "teacher_topk_retention": 0.9888268156424581
+        },
+        "prerank": {
+          "candidates": 677,
+          "candidates_per_request": 9.402777777777779,
+          "positives": 677,
+          "positive_recall": 0.6709613478691774,
+          "utility_mass": 785.9645519999985,
+          "utility_recall": 0.7068915920639202,
+          "teacher_topk_retention": 0.9860335195530726
+        },
+        "rank": {
+          "candidates": 314,
+          "candidates_per_request": 4.361111111111111,
+          "positives": 314,
+          "positive_recall": 0.311199207135778,
+          "utility_mass": 385.904498,
+          "utility_recall": 0.34708008685848263,
+          "teacher_topk_retention": 0.8324022346368715
+        }
+      }
+    }
+  },
+  "sources": {
+    "collaborative": {
+      "rows": 1296,
+      "stages": {
+        "candidate": {
+          "candidates": 1296,
+          "candidates_per_request": 18,
+          "positives": 297,
+          "positive_recall": 1.0,
+          "utility_mass": 499.26238899999885,
+          "utility_recall": 1.0,
+          "teacher_topk_retention": 1.0
+        },
+        "recall": {
+          "candidates": 954,
+          "candidates_per_request": 13.25,
+          "positives": 281,
+          "positive_recall": 0.9461279461279462,
+          "utility_mass": 455.2520659999989,
+          "utility_recall": 0.911849312165992,
+          "teacher_topk_retention": 0.9944444444444445
+        },
+        "prerank": {
+          "candidates": 313,
+          "candidates_per_request": 4.347222222222222,
+          "positives": 182,
+          "positive_recall": 0.6127946127946128,
+          "utility_mass": 251.7008020000001,
+          "utility_recall": 0.5041453302824312,
+          "teacher_topk_retention": 0.7916666666666666
+        },
+        "rank": {
+          "candidates": 99,
+          "candidates_per_request": 1.375,
+          "positives": 68,
+          "positive_recall": 0.22895622895622897,
+          "utility_mass": 94.413805,
+          "utility_recall": 0.1891065841933473,
+          "teacher_topk_retention": 0.275
+        }
+      }
+    },
+    "fresh_pool": {
+      "rows": 1224,
+      "stages": {
+        "candidate": {
+          "candidates": 1224,
+          "candidates_per_request": 17,
+          "positives": 330,
+          "positive_recall": 1.0,
+          "utility_mass": 567.2003720000007,
+          "utility_recall": 1.0,
+          "teacher_topk_retention": 1.0
+        },
+        "recall": {
+          "candidates": 900,
+          "candidates_per_request": 12.5,
+          "positives": 306,
+          "positive_recall": 0.9272727272727272,
+          "utility_mass": 510.2826480000003,
+          "utility_recall": 0.8996514691989653,
+          "teacher_topk_retention": 0.9888888888888889
+        },
+        "prerank": {
+          "candidates": 312,
+          "candidates_per_request": 4.333333333333333,
+          "positives": 187,
+          "positive_recall": 0.5666666666666667,
+          "utility_mass": 281.4070520000002,
+          "utility_recall": 0.4961334052157495,
+          "teacher_topk_retention": 0.7916666666666666
+        },
+        "rank": {
+          "candidates": 138,
+          "candidates_per_request": 1.9166666666666667,
+          "positives": 101,
+          "positive_recall": 0.30606060606060603,
+          "utility_mass": 147.43175999999997,
+          "utility_recall": 0.25992888453183133,
+          "teacher_topk_retention": 0.38333333333333336
+        }
+      }
+    },
+    "merchant": {
+      "rows": 1224,
+      "stages": {
+        "candidate": {
+          "candidates": 1224,
+          "candidates_per_request": 17,
+          "positives": 284,
+          "positive_recall": 1.0,
+          "utility_mass": 484.13055300000025,
+          "utility_recall": 1.0,
+          "teacher_topk_retention": 1.0
+        },
+        "recall": {
+          "candidates": 699,
+          "candidates_per_request": 9.708333333333334,
+          "positives": 233,
+          "positive_recall": 0.8204225352112676,
+          "utility_mass": 371.97301800000065,
+          "utility_recall": 0.7683320453439766,
+          "teacher_topk_retention": 0.925
+        },
+        "prerank": {
+          "candidates": 271,
+          "candidates_per_request": 3.763888888888889,
+          "positives": 157,
+          "positive_recall": 0.5528169014084507,
+          "utility_mass": 227.33266900000012,
+          "utility_recall": 0.4695689367078636,
+          "teacher_topk_retention": 0.7055555555555556
+        },
+        "rank": {
+          "candidates": 114,
+          "candidates_per_request": 1.5833333333333333,
+          "positives": 81,
+          "positive_recall": 0.2852112676056338,
+          "utility_mass": 110.68017299999995,
+          "utility_recall": 0.22861637695483328,
+          "teacher_topk_retention": 0.3138888888888889
+        }
+      }
+    },
+    "semantic": {
+      "rows": 1296,
+      "stages": {
+        "candidate": {
+          "candidates": 1296,
+          "candidates_per_request": 18,
+          "positives": 295,
+          "positive_recall": 1.0,
+          "utility_mass": 474.1347139999991,
+          "utility_recall": 1.0,
+          "teacher_topk_retention": 1.0
+        },
+        "recall": {
+          "candidates": 687,
+          "candidates_per_request": 9.541666666666666,
+          "positives": 246,
+          "positive_recall": 0.8338983050847457,
+          "utility_mass": 363.0725799999998,
+          "utility_recall": 0.7657582735019913,
+          "teacher_topk_retention": 0.8888888888888888
+        },
+        "prerank": {
+          "candidates": 256,
+          "candidates_per_request": 3.5555555555555554,
+          "positives": 153,
+          "positive_recall": 0.5186440677966102,
+          "utility_mass": 208.75133200000002,
+          "utility_recall": 0.44027852387960864,
+          "teacher_topk_retention": 0.6666666666666666
+        },
+        "rank": {
+          "candidates": 81,
+          "candidates_per_request": 1.125,
+          "positives": 64,
+          "positive_recall": 0.21694915254237288,
+          "utility_mass": 83.21189,
+          "utility_recall": 0.17550263151581882,
+          "teacher_topk_retention": 0.225
+        }
+      }
+    }
+  },
+  "lost_examples": [
+    {
+      "request_id": "r00186",
+      "item_id": "i00186_042",
+      "source": "fresh_pool",
+      "utility": 1.672581,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "prerank"
+    },
+    {
+      "request_id": "r00189",
+      "item_id": "i00189_002",
+      "source": "fresh_pool",
+      "utility": 1.664875,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00216",
+      "item_id": "i00216_007",
+      "source": "merchant",
+      "utility": 1.643204,
+      "is_fresh": true,
+      "is_tail": true,
+      "died_at": "recall"
+    },
+    {
+      "request_id": "r00169",
+      "item_id": "i00169_033",
+      "source": "semantic",
+      "utility": 1.625155,
+      "is_fresh": false,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00190",
+      "item_id": "i00190_057",
+      "source": "semantic",
+      "utility": 1.601536,
+      "is_fresh": true,
+      "is_tail": true,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00169",
+      "item_id": "i00169_010",
+      "source": "fresh_pool",
+      "utility": 1.597679,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "prerank"
+    },
+    {
+      "request_id": "r00190",
+      "item_id": "i00190_067",
+      "source": "merchant",
+      "utility": 1.594628,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00196",
+      "item_id": "i00196_067",
+      "source": "merchant",
+      "utility": 1.57854,
+      "is_fresh": false,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00173",
+      "item_id": "i00173_030",
+      "source": "fresh_pool",
+      "utility": 1.54669,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00180",
+      "item_id": "i00180_006",
+      "source": "fresh_pool",
+      "utility": 1.526111,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00174",
+      "item_id": "i00174_029",
+      "source": "semantic",
+      "utility": 1.523963,
+      "is_fresh": false,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00207",
+      "item_id": "i00207_038",
+      "source": "fresh_pool",
+      "utility": 1.513605,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00176",
+      "item_id": "i00176_006",
+      "source": "fresh_pool",
+      "utility": 1.497962,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00184",
+      "item_id": "i00184_045",
+      "source": "semantic",
+      "utility": 1.477497,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00172",
+      "item_id": "i00172_015",
+      "source": "merchant",
+      "utility": 1.456328,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00189",
+      "item_id": "i00189_018",
+      "source": "fresh_pool",
+      "utility": 1.436587,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "prerank"
+    },
+    {
+      "request_id": "r00221",
+      "item_id": "i00221_006",
+      "source": "fresh_pool",
+      "utility": 1.424504,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00195",
+      "item_id": "i00195_015",
+      "source": "merchant",
+      "utility": 1.423474,
+      "is_fresh": false,
+      "is_tail": true,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00206",
+      "item_id": "i00206_037",
+      "source": "semantic",
+      "utility": 1.419837,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    },
+    {
+      "request_id": "r00237",
+      "item_id": "i00237_027",
+      "source": "merchant",
+      "utility": 1.419691,
+      "is_fresh": true,
+      "is_tail": false,
+      "died_at": "rank"
+    }
+  ],
+  "frontiers": {
+    "recall": [
+      {
+        "budget": 5,
+        "teacher_topk_retention": 0.5,
+        "utility_recall": 0.15165472831593557
+      },
+      {
+        "budget": 10,
+        "teacher_topk_retention": 0.7277777777777777,
+        "utility_recall": 0.27862449435110004
+      },
+      {
+        "budget": 20,
+        "teacher_topk_retention": 0.8861111111111111,
+        "utility_recall": 0.49143423474157594
+      },
+      {
+        "budget": 40,
+        "teacher_topk_retention": 0.9805555555555555,
+        "utility_recall": 0.7804816776112706
+      },
+      {
+        "budget": 60,
+        "teacher_topk_retention": 1.0,
+        "utility_recall": 0.9597162063881896
+      }
+    ],
+    "prerank": [
+      {
+        "budget": 5,
+        "teacher_topk_retention": 0.33611111111111114,
+        "utility_recall": 0.13109585204991295
+      },
+      {
+        "budget": 10,
+        "teacher_topk_retention": 0.5333333333333333,
+        "utility_recall": 0.24491184847666855
+      },
+      {
+        "budget": 15,
+        "teacher_topk_retention": 0.6611111111111111,
+        "utility_recall": 0.35142079536620097
+      },
+      {
+        "budget": 20,
+        "teacher_topk_retention": 0.7527777777777778,
+        "utility_recall": 0.44125540104391753
+      },
+      {
+        "budget": 30,
+        "teacher_topk_retention": 0.8583333333333333,
+        "utility_recall": 0.606931356214722
+      }
+    ]
+  },
+  "assumptions": {
+    "full_flow_sample": true,
+    "causal_claim": false,
+    "warning": "Attribution requires representative stage negatives and teacher scores; offline replay does not replace online experiments."
+  }
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>RecFunnel 工业技术报告</title>
+<style>
+@page{size:A4;margin:16mm 15mm 17mm}@page:first{margin:0}*{box-sizing:border-box}body{margin:0;color:#15223b;font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1.58;background:#fff}.page{page-break-after:always;min-height:260mm;padding:2mm 1mm}.cover{height:297mm;padding:35mm 23mm 20mm;color:#f8fafc;background:linear-gradient(145deg,#07152f 0%,#172554 62%,#312e81 100%);position:relative;overflow:hidden}.cover:after{content:"";position:absolute;width:190mm;height:190mm;border:1px solid #38bdf8;border-radius:50%;right:-90mm;bottom:-70mm;opacity:.35}.eyebrow{font-size:10pt;letter-spacing:2.4px;color:#7dd3fc}.cover h1{font-size:38pt;line-height:1.1;margin:22mm 0 5mm;letter-spacing:-1px}.cover h2{font-size:19pt;font-weight:500;margin:0;color:#bfdbfe}.cover .tagline{margin-top:28mm;font-size:15pt;max-width:125mm}.meta{position:absolute;bottom:26mm;font-size:10pt;color:#cbd5e1}.stageflow{display:flex;gap:5mm;margin-top:20mm;align-items:center}.stageflow span{border:1px solid #7dd3fc;border-radius:8px;padding:4mm 7mm;background:#0f2347}.stageflow b{color:#fb7185}.kicker{font-size:9pt;color:#0284c7;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.page h1{font-size:23pt;margin:2mm 0 5mm;line-height:1.2}.page h2{font-size:14pt;margin:7mm 0 3mm;color:#0f4c81}.page h3{font-size:11.5pt;margin:5mm 0 2mm}.lead{font-size:12.5pt;color:#334155;border-left:4px solid #0ea5e9;padding-left:5mm;margin:5mm 0 8mm}.callout{padding:4mm 5mm;background:#eef7ff;border:1px solid #bae6fd;border-radius:7px;margin:5mm 0}.warning{background:#fff7ed;border-color:#fed7aa}.grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.card{border:1px solid #dbe5f1;border-radius:8px;padding:4mm;background:#fff}.card strong.big{display:block;font-size:22pt;color:#0369a1;line-height:1}.card small{color:#64748b}.metric{display:flex;justify-content:space-between;border-bottom:1px solid #e2e8f0;padding:2.5mm 0}.metric:last-child{border:0}table{border-collapse:collapse;width:100%;margin:4mm 0;font-size:9.2pt}th{background:#0f315b;color:white;text-align:left}th,td{padding:2.5mm;border:1px solid #d7e1ec}td.num{text-align:right;font-variant-numeric:tabular-nums}.good{color:#15803d;font-weight:700}.bad{color:#be123c;font-weight:700}.mono,pre{font-family:"SFMono-Regular",Consolas,monospace;font-size:8.3pt}pre{background:#07152f;color:#dbeafe;padding:4mm;border-radius:7px;white-space:pre-wrap}.funnel{margin:7mm 0}.funnel div{height:13mm;margin:2mm auto;color:white;display:flex;align-items:center;justify-content:center;border-radius:5px;background:linear-gradient(90deg,#0284c7,#6366f1)}.funnel div:nth-child(1){width:96%}.funnel div:nth-child(2){width:75%}.funnel div:nth-child(3){width:50%}.funnel div:nth-child(4){width:28%}.bar{height:6mm;background:#e2e8f0;border-radius:6px;overflow:hidden;margin:1mm 0 3mm}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#6366f1)}ol,ul{padding-left:6mm}.quote{font-size:15pt;font-weight:650;color:#0f4c81;margin:13mm 4mm}.footer-note{font-size:8.5pt;color:#64748b}.refs li{margin-bottom:3mm;font-size:9.2pt}.decision{border-left:5px solid #7c3aed;padding:3mm 5mm;background:#f5f3ff;margin:4mm 0}.timeline{border-left:3px solid #38bdf8;margin-left:4mm;padding-left:7mm}.timeline h3{margin-bottom:0}.badge{display:inline-block;padding:1mm 3mm;border-radius:10px;background:#e0f2fe;color:#075985;font-size:8.5pt;font-weight:700}.avoid-break{break-inside:avoid}
+</style></head><body>
+
+<section class="cover">
+  <div class="eyebrow">INDUSTRIAL RECOMMENDER SYSTEMS · TECHNICAL REPORT</div>
+  <h1>RecFunnel</h1><h2>工业多阶段推荐系统<br>机会损失归因与同预算修复</h2>
+  <p class="tagline">找到相关性死在哪里，修复真正杀死它的阶段。</p>
+  <div class="stageflow"><span>召回</span><b>−</b><span>粗排</span><b>−</b><span>精排</span><b>−</b><span>重排</span></div>
+  <div class="meta">技术报告 v0.1<br>2026 年 12 月 3 日<br><br>可复现代码 · 双语文档 · 工业接入协议 · MIT License</div>
+</section>
+
+<section class="page"><div class="kicker">Executive summary</div><h1>执行摘要</h1>
+<p class="lead">多阶段推荐最昂贵的错误，常常不是精排“不够准”，而是高价值候选在精排之前已经不可逆地消失。</p>
+<div class="grid3"><div class="card"><strong class="big">67.50%</strong><small>基线最终 teacher@5 保留</small></div><div class="card"><strong class="big">98.06%</strong><small>同预算修复后</small></div><div class="card"><strong class="big">0</strong><small>新增每请求候选预算</small></div></div>
+<h2>项目给出的不是“又一个推荐模型”</h2><p>RecFunnel 提供一条可审计的工业闭环：以代表性的全流量候选样本重建漏斗；以业务效用、正样本和后级 teacher top-k 归因每层损失；使用新品、长尾、高价值及召回源切片定位业务根因；用目标阶段可用特征吸收后级知识；在完全相同的每请求候选预算下回放。</p>
+<div class="callout"><b>核心判断：</b>若损失集中在粗排，且现有预算下存在 teacher 保留空间，就应优先修复阶段目标与能力错配，而不是继续堆精排或直接扩容。</div>
+<h2>可复现实验结论</h2><table><tr><th>指标</th><th>基线</th><th>修复</th><th>变化</th></tr><tr><td>粗排 teacher@5 保留</td><td class="num">67.78%</td><td class="num">99.17%</td><td class="num good">+31.39pp</td></tr><tr><td>最终效用召回</td><td class="num">20.28%</td><td class="num">21.52%</td><td class="num good">+1.24pp</td></tr><tr><td>长尾最终效用召回</td><td class="num">4.69%</td><td class="num">12.40%</td><td class="num good">+7.71pp</td></tr></table>
+<p class="footer-note">边界：以上为确定性合成数据离线实验，用于证明机制与实验合同，不是线上收益承诺。</p>
+</section>
+
+<section class="page"><div class="kicker">Business discovery</div><h1>01｜真正的业务问题</h1>
+<p class="lead">最终排序指标看起来健康，不代表候选供给健康。漏斗只会展示幸存者，从而把上游错误隐藏在“越来越好的精排”后面。</p>
+<div class="funnel"><div>初始候选 70 / request</div><div>召回保留 45</div><div>粗排保留 16</div><div>最终保留 6</div></div>
+<div class="grid"><div class="card"><h3>四个典型症状</h3><ul><li>精排 AUC/NDCG 上涨，线上收益衰减</li><li>新品、长尾、高毛利商品几乎进不了终排</li><li>扩大模型带来尾延迟，却不改善终局</li><li>各团队局部指标都对，全链路仍解释不清</li></ul></div><div class="card"><h3>关键机制</h3><ul><li>不可逆 top-N 筛选</li><li>阶段训练分布由上游选择</li><li>特征、延迟与目标不一致</li><li>曝光日志只记录幸存候选</li></ul></div></div>
+<p class="quote">“精排无法修复它看不到的商品。”</p>
+<div class="decision"><b>决策目标</b><br>回答损失在哪一层、伤害哪类供给、由预算还是模型导致，以及目标阶段能否在现有成本内吸收后级知识。</div>
+</section>
+
+<section class="page"><div class="kicker">Industry context</div><h1>02｜为什么是当下的工业机会</h1>
+<p class="lead">检索与排序架构正在快速演进，但“多阶段分布、目标与预算不一致”仍是所有大型推荐系统共同面对的约束。</p>
+<div class="timeline"><h3>2020 · 阿里 COLD</h3><p>粗排建模能力与线上成本协同设计，证明粗排是生产系统的核心价值边界。</p><h3>2022 · RankFlow</h3><p>系统化提出级联阶段的样本选择偏差累积，用后级指导联合优化。</p><h3>2023 · Instagram Explore</h3><p>公开检索、一级/二级排序与重排体系，并让早期阶段预测后级输出。</p><h3>2025 · RecFlow</h3><p>发布覆盖多阶段的工业全流量数据，补齐只看曝光数据的观测盲区。</p><h3>2026 · HAP / SilverTorch / 多阶段序列架构</h3><p>一边提升粗排异构感知，一边重构检索为模型；同预算候选质量与阶段一致性持续成为工程焦点。</p></div>
+<div class="callout"><b>RecFunnel 的位置：</b>不复制单篇论文，而是把分散在论文、日志和团队经验中的发现—归因—修复—验收，固化成开源协议与可执行工具。</div>
+</section>
+
+<section class="page"><div class="kicker">Data contract</div><h1>03｜全流量数据：看见“死掉的商品”</h1>
+<p class="lead">只记录曝光就无法研究过滤。正确的采样单位是 request：抽中请求后，必须保留初始候选及每层决策。</p>
+<table><tr><th>类别</th><th>字段</th><th>工业规则</th></tr><tr><td>标识</td><td class="mono">request_id, user_id, item_id</td><td>导出前哈希；请求内稳定</td></tr><tr><td>上下文</td><td class="mono">split, source, scene, event_time</td><td>按时间切分，版本化场景</td></tr><tr><td>阶段</td><td class="mono">*_score, kept_*</td><td>严格嵌套；记录模型/配置版本</td></tr><tr><td>结果</td><td class="mono">label, utility, maturity_time</td><td>标签窗口成熟后回填</td></tr><tr><td>Teacher</td><td class="mono">teacher_score / top-k</td><td>先校准，再做一致性代理</td></tr><tr><td>切片</td><td class="mono">fresh, tail, seller, category</td><td>定义及阈值必须版本化</td></tr></table>
+<h2>质量硬门禁</h2><div class="grid"><div class="card"><span class="badge">PASS</span><ul><li>request-item 唯一</li><li>rank ⊆ prerank ⊆ recall</li><li>抽样概率可追溯</li><li>训练早于评估窗口</li></ul></div><div class="card"><span class="badge">REJECT</span><ul><li>只含曝光/点击样本</li><li>混用多个未知模型版本</li><li>未来信息进入粗排特征</li><li>订单/退款标签未成熟</li></ul></div></div>
+<div class="callout warning"><b>隐私：</b>生产样本必须留在批准的数据边界；对标识符做 tokenization，限制保留周期，发布报告前检查 CSV/HTML 是否泄露业务信息。</div>
+</section>
+
+<section class="page"><div class="kicker">Utility</div><h1>04｜从“模型分数”回到业务效用</h1>
+<p class="lead">项目要解决业务问题，效用定义必须由产品、商业、生态和风险共同签字，而不是把 teacher 分数当成真理。</p>
+<pre>utility = w_click · click
+        + w_order · order_value
+        + w_margin · margin
+        + w_long · predicted_long_term_value
+        − penalties</pre>
+<h2>设计原则</h2><div class="grid3"><div class="card"><h3>可解释</h3><p>每一项对应业务目标和负责团队，权重有版本。</p></div><div class="card"><h3>可审计</h3><p>截尾、归一化、负向处罚和标签窗口都写入 manifest。</p></div><div class="card"><h3>可敏感性分析</h3><p>至少用三组合理权重复算损失边界，避免结论依赖单点设定。</p></div></div>
+<h2>两类代理指标不能混淆</h2><table><tr><th>指标</th><th>回答的问题</th><th>不能证明</th></tr><tr><td>teacher top-k retention</td><td>后级认为重要的候选是否仍可见</td><td>业务效用或因果提升</td></tr><tr><td>utility recall</td><td>已定义效用在漏斗中的保留</td><td>未曝光候选真实反事实</td></tr></table>
+<div class="decision"><b>推荐实践：</b>teacher retention 用来诊断跨阶段一致性，utility 用来决定业务优先级，线上随机实验负责因果验收。</div>
+</section>
+
+<section class="page"><div class="kicker">Attribution</div><h1>05｜分阶段机会损失台账</h1>
+<p class="lead">嵌套集合让损失成为可核对的会计恒等式，而不是归因故事。</p>
+<pre>U_s = Σ_q Σ_{i∈C_s(q)} u(q,i)
+L_s = U_{s−1} − U_s
+Σ_s L_s = U_candidate − U_final</pre>
+<p>每层同时报告候选数、正样本、正样本召回、效用、效用召回、teacher top-k 保留、相对上一层的条件存活，以及占初始效用的增量损失。</p>
+<h2>诊断切片</h2><div class="grid"><div class="card"><h3>业务 cohort</h3><p>新品、长尾、高价值、用户生命周期、价格带、内容安全等级。</p></div><div class="card"><h3>供给来源</h3><p>协同、语义、关注、新品池、商家推广、探索流量及其交集。</p></div></div>
+<h2>决策矩阵</h2><table><tr><th>观察</th><th>含义</th><th>动作</th></tr><tr><td>召回已损失 teacher top-k</td><td>粗排不可修复缺失候选</td><td>查索引、召回源、ANN/生成检索</td></tr><tr><td>粗排损失集中且同预算前沿有空间</td><td>目标/能力错配</td><td>跨阶段蒸馏或联合优化</td></tr><tr><td>仅扩大预算有效</td><td>容量瓶颈</td><td>成本-收益评估、异步/分层计算</td></tr><tr><td>teacher 保留涨、效用不涨</td><td>teacher 或 utility 错配</td><td>重新校准目标和切片</td></tr></table>
+</section>
+
+<section class="page"><div class="kicker">Budget frontier</div><h1>06｜模型问题还是容量问题</h1>
+<p class="lead">“多留一点候选”可能掩盖排序错误；“换更大模型”也可能掩盖硬容量约束。预算前沿把二者拆开。</p>
+<div class="grid"><div class="card"><h3>Teacher@5 retention</h3><p>预算 5</p><div class="bar"><i style="width:22%"></i></div><p>预算 10</p><div class="bar"><i style="width:48%"></i></div><p>预算 16</p><div class="bar"><i style="width:68%"></i></div><p>预算 30</p><div class="bar"><i style="width:92%"></i></div></div><div class="card"><h3>三种结论</h3><ol><li><b>同预算可提升：</b>排序目标或特征失配。</li><li><b>只扩预算可提升：</b>容量受限，评估延迟成本。</li><li><b>两者均无效：</b>上游已丢失或 teacher 错误。</li></ol></div></div>
+<div class="callout"><b>工业价值：</b>预算前沿可以阻止两类昂贵误判——把数据/目标问题当作算力问题，以及把容量上限当作模型问题。</div>
+<h2>公平比较的锁定项</h2><ul><li>固定评估请求、召回候选、下游 rank score 和 tie-break；</li><li>逐请求保留 recall / pre-rank / rank 的候选数量；</li><li>锁定特征时间、标签窗口、模型配置与代码 commit；</li><li>先跑 no-op replay，证明回放本身不改变结果。</li></ul>
+</section>
+
+<section class="page"><div class="kicker">Repair model</div><h1>07｜阶段可行的跨阶段蒸馏</h1>
+<p class="lead">目标不是把精排原样塞进粗排，而是在粗排的特征与延迟边界内，最大化后级高价值候选的可见性。</p>
+<pre>y_soft = α · sigmoid(z_teacher / T) + (1−α) · y
+p_student = sigmoid(w · normalize(x_stage) + b)
+loss = weighted_BCE(p_student, y_soft) + λ ||w||²</pre>
+<div class="grid"><div class="card"><h3>参考实现为何用线性模型</h3><p>零运行依赖、参数直接可读、训练与推理容易审计，能验证完整协议而不把结论埋在复杂模型中。</p></div><div class="card"><h3>生产替换空间</h3><p>DCNv2、DNN、多任务、序列学生、蒸馏校准均可接入；但不能突破阶段特征可用性与尾延迟约束。</p></div></div>
+<h2>必须做的消融</h2><table><tr><th>消融</th><th>目的</th></tr><tr><td>α = 0 / 0.5 / 0.75 / 1</td><td>区分真实标签与 teacher 贡献</td></tr><tr><td>去掉流行度/新鲜度/价值特征</td><td>定位修复来自哪类信号</td></tr><tr><td>teacher 加噪、时间漂移</td><td>测试错误传递和稳定性</td></tr><tr><td>线性 vs 生产模型</td><td>判断复杂度是否值得延迟成本</td></tr></table>
+</section>
+
+<section class="page"><div class="kicker">Counterfactual replay</div><h1>08｜同预算离线回放协议</h1>
+<p class="lead">只允许改变目标阶段的选择，其他一切锁死。否则任何提升都可能来自扩容或下游变化。</p>
+<pre>for each request q:
+  recall_budget  = count(baseline.kept_recall)
+  prerank_budget = count(baseline.kept_prerank)
+  rank_budget    = count(baseline.kept_rank)
+
+  recalled  = top(recall_score, recall_budget)
+  preranked = top(student_score on recalled, prerank_budget)
+  ranked    = top(original_rank_score on preranked, rank_budget)
+
+  assert budgets_equal_per_request()</pre>
+<h2>回放能与不能回答什么</h2><div class="grid"><div class="card"><h3 class="good">可以</h3><ul><li>验证阶段候选质量能否同预算改善</li><li>比较 teacher/utility/cohort 保留</li><li>产出可复核的候选 churn 清单</li></ul></div><div class="card"><h3 class="bad">不可以</h3><ul><li>直接声称因果线上收益</li><li>模拟用户、商家和供给反馈</li><li>替代真实 CPU/GPU 尾延迟测试</li></ul></div></div>
+<div class="callout warning"><b>最大风险：</b>历史 outcome 主要来自原曝光集合。对未曝光候选估计业务效用时，应引入随机探索、倾向加权或 doubly robust 方法，并报告 overlap 与有效样本量。</div>
+</section>
+
+<section class="page"><div class="kicker">Experiment</div><h1>09｜可复现实验设计</h1>
+<p class="lead">演示数据故意制造一个可诊断、可修复的工业缺陷：粗排过度偏好流行商品，并低估新品和长尾价值。</p>
+<table><tr><th>项目</th><th>设置</th></tr><tr><td>数据规模</td><td>240 requests × 70 candidates = 16,800 rows</td></tr><tr><td>切分</td><td>前 70% train，后 30% eval</td></tr><tr><td>预算</td><td>recall 45 / pre-rank 16 / final 6</td></tr><tr><td>Teacher</td><td>相关性 + 流行度 + 新鲜度 + 价格价值</td></tr><tr><td>缺陷注入</td><td>粗排流行度系数过高、新鲜度系数为负</td></tr><tr><td>学生</td><td>标准化线性 logistic；α=.75，T=1.4</td></tr><tr><td>验收</td><td>逐请求候选预算一致；只在 eval 报告</td></tr></table>
+<h2>复现命令</h2><pre>pip install -e .
+recfunnel all --out-dir artifacts
+make test</pre>
+<p>审计产物包括 `baseline.json`、`repaired.json`、`comparison.json`、`student_model.json` 和完整 `replayed_eval.csv`。六项单元测试覆盖 schema/嵌套、损失望远镜、模型序列化、逐请求预算、修复指标和 JSON 合同。</p>
+</section>
+
+<section class="page"><div class="kicker">Results</div><h1>10｜结果：可见性恢复不等于业务全赢</h1>
+<table><tr><th>指标</th><th>基线</th><th>修复</th><th>Δ</th></tr><tr><td>粗排 teacher@5</td><td class="num">67.78%</td><td class="num">99.17%</td><td class="num good">+31.39pp</td></tr><tr><td>粗排效用召回</td><td class="num">36.93%</td><td class="num">47.87%</td><td class="num good">+10.93pp</td></tr><tr><td>最终 teacher@5</td><td class="num">67.50%</td><td class="num">98.06%</td><td class="num good">+30.56pp</td></tr><tr><td>最终效用召回</td><td class="num">20.28%</td><td class="num">21.52%</td><td class="num good">+1.24pp</td></tr><tr><td>新品最终效用</td><td class="num">21.75%</td><td class="num">25.07%</td><td class="num good">+3.31pp</td></tr><tr><td>长尾最终效用</td><td class="num">4.69%</td><td class="num">12.40%</td><td class="num good">+7.71pp</td></tr><tr><td>高价值最终效用</td><td class="num">32.23%</td><td class="num">34.71%</td><td class="num good">+2.47pp</td></tr></table>
+<h2>三点解读</h2><ol><li>teacher top-k 基本恢复，证明粗排目标错配可以在现有预算内修复。</li><li>最终效用仅提升 1.24pp，提醒我们 teacher 一致性与业务收益不可等同。</li><li>长尾改善 7.71pp，说明全局均值会隐藏业务结构性问题，切片是项目价值所在。</li></ol>
+<div class="callout"><b>诚实结论：</b>该实验足以证明工具链和同预算不变量；不足以声称线上 GMV/时长提升。真实晋级成果必须用生产回放、性能压测和随机实验闭环。</div>
+</section>
+
+<section class="page"><div class="kicker">Architecture</div><h1>11｜生产系统架构</h1>
+<div class="grid"><div class="card"><h3>离线控制面</h3><ol><li>request 级全流量采样</li><li>延迟标签回填</li><li>schema/版本/嵌套校验</li><li>损失与预算前沿计算</li><li>模型训练与锁量回放</li><li>artifact manifest 与评审</li></ol></div><div class="card"><h3>在线数据面</h3><ol><li>仅部署目标阶段学生</li><li>记录 shadow scores/churn</li><li>延迟、内存、错误监控</li><li>canary + 自动熔断</li><li>A/B 与生态护栏</li><li>分批放量/回滚</li></ol></div></div>
+<h2>大规模实现</h2><p>开源参考用标准库保障可理解性；生产可在 Spark/Flink/SQL 上实现同一合同，训练和 serving 复用现有平台。关键不是技术栈一致，而是同一黄金样本上结果 parity、同一预算不变量，以及 artifact 可追溯。</p>
+<h2>责任矩阵</h2><table><tr><th>角色</th><th>负责</th></tr><tr><td>数据/平台</td><td>全流量采样、标签成熟、版本与隐私</td></tr><tr><td>召回/排序</td><td>损失解释、teacher/学生、延迟可行性</td></tr><tr><td>产品/商业</td><td>utility 与主指标定义</td></tr><tr><td>生态/风险</td><td>供给公平、政策与负反馈护栏</td></tr><tr><td>实验平台</td><td>随机化、功效、停止规则与可复现性</td></tr></table>
+</section>
+
+<section class="page"><div class="kicker">Rollout</div><h1>12｜从只读诊断到线上验证</h1>
+<table><tr><th>阶段</th><th>流量</th><th>退出条件</th></tr><tr><td>只读归因</td><td>0.1%–1% sample</td><td>数据质量、损失集中、业务解释通过</td></tr><tr><td>锁量回放</td><td>离线</td><td>预算一致；主/切片指标与压测过线</td></tr><tr><td>Shadow</td><td>0% served</td><td>分数、churn、p99 延迟和内存稳定</td></tr><tr><td>Canary</td><td>0.1%–1%</td><td>无护栏越界；熔断和回滚演练通过</td></tr><tr><td>A/B</td><td>功效计算</td><td>预注册主指标显著，生态约束通过</td></tr><tr><td>Ramp</td><td>分批</td><td>跨日、场景、人群和供给切片稳定</td></tr></table>
+<h2>最低护栏</h2><p>p95/p99 延迟、错误/空结果、CTR/CVR、收入或利润、长尾/新品覆盖、商家集中度、负反馈、投诉、政策事件。实验前固定主指标、MDE、时长和停止规则，禁止事后挑指标。</p>
+<div class="decision"><b>Go / No-Go：</b>如果只有 teacher retention 上升而业务 utility、校准或生态切片失败，不进入线上；如果离线收益依赖扩大预算，应单独立项评估容量成本。</div>
+</section>
+
+<section class="page"><div class="kicker">Risk register</div><h1>13｜风险、假设与防线</h1>
+<table><tr><th>风险</th><th>可能误判</th><th>防线</th></tr><tr><td>未曝光反事实不可见</td><td>高估候选业务价值</td><td>随机探索、IPS/DR、overlap 与 ESS</td></tr><tr><td>Teacher 追错目标</td><td>一致性涨、业务跌</td><td>切片校准、utility 和长期 A/B</td></tr><tr><td>日志/版本污染</td><td>伪造阶段损失</td><td>manifest、黄金样本、特征时间校验</td></tr><tr><td>同预算但不同耗时</td><td>低估线上成本</td><td>真实硬件压测和 p99 门禁</td></tr><tr><td>供给集中与同质化</td><td>短期收益损害生态</td><td>卖家/品类/新品护栏与重排约束</td></tr><tr><td>大促/季节漂移</td><td>离线结论失效</td><td>滚动报告、漂移告警、快速回滚</td></tr></table>
+<div class="callout warning"><b>报告用语纪律：</b>“归因”表示描述性损失台账；“回放改善”表示锁定日志条件下的离线差异；只有随机实验才能使用“因果提升”。</div>
+<h2>已知非目标</h2><ul><li>不成为通用推荐框架或 serving 平台；</li><li>不声称从日志自动恢复真实因果；</li><li>不通过堆叠模型列表制造项目体量；</li><li>不把合成实验包装成工业线上结果。</li></ul>
+</section>
+
+<section class="page"><div class="kicker">Promotion impact</div><h1>14｜如何成为晋升级成果</h1>
+<p class="lead">晋升价值来自跨团队标准与可复用基础设施，而不是一次性“模型涨点”。</p>
+<div class="grid3"><div class="card"><strong class="big">发现</strong><p>把“精排没收益”的争论变成可量化阶段损失。</p></div><div class="card"><strong class="big">决策</strong><p>区分模型、数据与容量，减少无效扩容和盲目大模型。</p></div><div class="card"><strong class="big">机制</strong><p>统一采样、回放、验收和治理合同，复制到多场景。</p></div></div>
+<h2>组织级度量</h2><ul><li>接入场景与覆盖流量；发现并关闭的高价值损失；</li><li>实验命中率提升、无效项目减少、诊断平均时长缩短；</li><li>统一数据合同、utility 版本和 replay 门禁的采用率；</li><li>召回、排序、平台、产品、生态共同评审的决策效率。</li></ul>
+<h2>四季度路径</h2><div class="timeline"><h3>Q1 · 黄金样本</h3><p>核心场景只读归因、数据合同、首个损失复盘。</p><h3>Q2 · 线上闭环</h3><p>完成同预算修复、压测、shadow 和可信 A/B。</p><h3>Q3 · 平台化</h3><p>Spark/流式适配、多场景仪表盘、漂移治理。</p><h3>Q4 · 组织标准</h3><p>形成方法论、案例库、接入 SLA 和年度业务复盘。</p></div>
+</section>
+
+<section class="page"><div class="kicker">Roadmap</div><h1>15｜开源路线与 Star 传播设计</h1>
+<p class="lead">传播不是加徽章，而是让工程师五分钟看到问题、十分钟复现、一天接上自己的日志。</p>
+<table><tr><th>版本</th><th>核心交付</th><th>价值</th></tr><tr><td>v0.2</td><td>bootstrap CI、可配置 utility/schema、IPS/DR</td><td>让归因具备不确定性与偏差意识</td></tr><tr><td>v0.3</td><td>PyTorch、DCNv2/序列学生、set 指标</td><td>连接工业模型栈</td></tr><tr><td>v0.4</td><td>Spark/Flink、实验注册表、漂移告警</td><td>支持大规模多场景运营</td></tr><tr><td>v1.0</td><td>稳定合同、shadow adapter、匿名案例</td><td>形成事实标准</td></tr></table>
+<h2>社区飞轮</h2><ol><li>双语 README 和一句话问题定义降低传播成本；</li><li>零依赖 demo、固定结果和独立 HTML 让读者立即验证；</li><li>工业协议明确什么数据才有资格得出什么结论；</li><li>good first issues 聚焦真实缺口：置信区间、adapter、偏差校正；</li><li>真实匿名 failure case 比模型榜单更能形成长期壁垒。</li></ol>
+<div class="callout"><b>项目北极星：</b>帮助团队更快找出“最值得修的阶段”，并用更少计算完成更可信的上线决策。</div>
+</section>
+
+<section class="page"><div class="kicker">References</div><h1>参考文献与工业证据</h1>
+<ol class="refs"><li>Luo et al. <b>COLD: Towards the Next Generation of Pre-Ranking System.</b> 2020. arXiv:2007.16122.</li><li>Qiao et al. <b>RankFlow: Joint Optimization of Multi-Stage Cascade Ranking Systems as Flows.</b> SIGIR 2022. DOI: 10.1145/3477495.3532050.</li><li>Meta Engineering. <b>Scaling the Instagram Explore recommendations system.</b> 2023.</li><li>Wang et al. <b>RecFlow: An Industrial Full Flow Recommendation Dataset.</b> ICLR 2025.</li><li>Zhang et al. <b>HAP: Heterogeneity-Aware Pre-Ranking for Large-Scale Recommendation.</b> 2026. arXiv:2603.03770.</li><li>Meta Engineering. <b>SilverTorch: Index-as-model retrieval.</b> 2026.</li><li>Meta Engineering. <b>From user sequences to scaling laws: a multi-stage architecture for ads ranking.</b> 2026.</li></ol>
+<h2>开源交付</h2><p>仓库：<b>github.com/wanglizhi-817/recfunnel</b></p><p>包含中英文 README、完整源码、六项回归测试、工业接入协议、机器可读实验产物和本报告源文档。</p>
+<div class="callout"><b>复现：</b><span class="mono"> pip install -e . && recfunnel all --out-dir artifacts && make test</span></div>
+<p class="footer-note">报告日期：2026-12-03。实验数字来自仓库 v0.1.0 的确定性 demo；使用真实生产数据时必须重新生成并标注数据时间、流量范围、模型版本和实验性质。</p>
+</section>
+</body></html>

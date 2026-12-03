@@ -1,0 +1,15 @@
+name: Industrial adapter
+description: Propose a data or model adapter
+title: "[adapter] "
+labels: [enhancement, adapter]
+body:
+  - type: textarea
+    attributes:
+      label: Production problem and scale
+      description: Describe stages, candidate counts, latency envelope and the missing adapter.
+    validations: {required: true}
+  - type: textarea
+    attributes:
+      label: Proposed contract
+      description: Explain inputs, outputs, invariants and tests.
+    validations: {required: true}

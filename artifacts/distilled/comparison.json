@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "same_budget_verified": true,
+  "metrics": {
+    "prerank": {
+      "teacher_topk_retention": {
+        "baseline": 0.6777777777777778,
+        "repaired": 0.9916666666666667,
+        "absolute_delta": 0.3138888888888889
+      },
+      "utility_recall": {
+        "baseline": 0.36933174118138873,
+        "repaired": 0.47867755155113534,
+        "absolute_delta": 0.10934581036974661
+      },
+      "positive_recall": {
+        "baseline": 0.4187396351575456,
+        "repaired": 0.5630182421227198,
+        "absolute_delta": 0.1442786069651742
+      }
+    },
+    "rank": {
+      "teacher_topk_retention": {
+        "baseline": 0.675,
+        "repaired": 0.9805555555555555,
+        "absolute_delta": 0.30555555555555547
+      },
+      "utility_recall": {
+        "baseline": 0.20280865988980115,
+        "repaired": 0.2152079795282016,
+        "absolute_delta": 0.012399319638400436
+      },
+      "positive_recall": {
+        "baseline": 0.2504145936981758,
+        "repaired": 0.2603648424543947,
+        "absolute_delta": 0.00995024875621886
+      }
+    },
+    "fresh_rank_utility_recall": {
+      "baseline": 0.2175394037695315,
+      "repaired": 0.25066293116474153,
+      "absolute_delta": 0.033123527395210045
+    },
+    "tail_rank_utility_recall": {
+      "baseline": 0.04686932269678411,
+      "repaired": 0.12397411131785291,
+      "absolute_delta": 0.0771047886210688
+    },
+    "high_value_rank_utility_recall": {
+      "baseline": 0.3223469094125078,
+      "repaired": 0.34708008685848263,
+      "absolute_delta": 0.024733177445974808
+    }
+  }
+}

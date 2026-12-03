@@ -1,0 +1,7 @@
+<!doctype html><meta charset='utf-8'><title>RecFunnel diagnosis</title>
+<style>body{font:16px system-ui;max-width:1080px;margin:40px auto;color:#172033}h1{font-size:34px}.tag{color:#075985}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{padding:12px;border-bottom:1px solid #dbe3ef;text-align:right}th:first-child,td:first-child{text-align:left}.note{background:#eef7ff;padding:16px;border-left:4px solid #0284c7}</style>
+<h1>RecFunnel diagnosis</h1><p class='tag'>Find where relevance dies. Fix the stage that killed it.</p>
+<p>72 requests · 5,040 candidate rows · teacher@5</p>
+<table><thead><tr><th>Stage</th><th>Rows</th><th>/ request</th><th>Positive recall</th><th>Utility recall</th><th>Teacher top-k</th></tr></thead><tbody><tr><td>candidate</td><td>5,040</td><td>70.0</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr><tr><td>recall</td><td>3,240</td><td>45.0</td><td>88.39%</td><td>83.99%</td><td>99.17%</td></tr><tr><td>prerank</td><td>1,152</td><td>16.0</td><td>41.87%</td><td>36.93%</td><td>67.78%</td></tr><tr><td>rank</td><td>432</td><td>6.0</td><td>25.04%</td><td>20.28%</td><td>67.50%</td></tr></tbody></table>
+<h2>Attributed opportunity loss</h2><ul><li><b>recall</b>: 16.01% of candidate utility lost</li><li><b>prerank</b>: 47.06% of candidate utility lost</li><li><b>rank</b>: 16.65% of candidate utility lost</li></ul>
+<p class='note'>This is descriptive full-flow attribution, not a causal lift claim. Validate every repair through guarded online experiments.</p>

@@ -1,0 +1,81 @@
+import csv
+import json
+import tempfile
+import unittest
+from collections import defaultdict
+from pathlib import Path
+
+from recfunnel.attribution import diagnose_funnel
+from recfunnel.cli import distill
+from recfunnel.demo import generate_demo
+from recfunnel.io import read_csv
+from recfunnel.model import DistilledLinearRanker
+from recfunnel.replay import replay_same_budget
+from recfunnel.schema import validate
+
+
+class RecFunnelTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def sample(self, requests=36):
+        path = generate_demo(self.root / "flow.csv", requests=requests, candidates=50)
+        return path, read_csv(path)[0]
+
+    def test_demo_schema_and_nesting(self):
+        path, rows = self.sample()
+        with path.open() as stream:
+            columns = next(csv.reader(stream))
+        self.assertFalse([x for x in validate(rows, columns) if x["severity"] == "error"])
+        self.assertTrue(all(int(r["kept_rank"]) <= int(r["kept_prerank"]) <= int(r["kept_recall"]) for r in rows))
+
+    def test_losses_telescope(self):
+        _, rows = self.sample()
+        result = diagnose_funnel(rows)
+        losses = sum(result["stages"][s]["attributed_utility_loss"] for s in ("recall", "prerank", "rank"))
+        expected = result["stages"]["candidate"]["utility_mass"] - result["stages"]["rank"]["utility_mass"]
+        self.assertAlmostEqual(losses, expected)
+
+    def test_model_round_trip(self):
+        _, rows = self.sample()
+        train = [r for r in rows if r["split"] == "train" and r["kept_recall"] == "1"]
+        model = DistilledLinearRanker().fit(train, epochs=3)
+        restored = DistilledLinearRanker.load(model.save(self.root / "model.json"))
+        self.assertAlmostEqual(model.predict(train[0]), restored.predict(train[0]), places=12)
+
+    def test_replay_preserves_per_request_budgets(self):
+        _, rows = self.sample()
+        model = DistilledLinearRanker().fit([r for r in rows if r["split"] == "train" and r["kept_recall"] == "1"], epochs=3)
+        replayed = replay_same_budget(rows, model)
+
+        def budgets(data):
+            grouped = defaultdict(lambda: [0, 0, 0])
+            for row in data:
+                for i, stage in enumerate(("kept_recall", "kept_prerank", "kept_rank")):
+                    grouped[row["request_id"]][i] += int(row[stage])
+            return dict(grouped)
+
+        self.assertEqual(budgets(rows), budgets(replayed))
+
+    def test_distillation_improves_rank_teacher_retention(self):
+        path, _ = self.sample(requests=90)
+        result = distill(str(path), str(self.root / "out"), 5, 20, 0.75)
+        metric = result["metrics"]["rank"]["teacher_topk_retention"]
+        self.assertTrue(result["same_budget_verified"])
+        self.assertGreater(metric["repaired"], metric["baseline"])
+        self.assertTrue((self.root / "out" / "student_model.json").exists())
+
+    def test_comparison_is_machine_readable(self):
+        path, _ = self.sample(requests=60)
+        distill(str(path), str(self.root / "out"), 5, 6, 0.7)
+        data = json.loads((self.root / "out" / "comparison.json").read_text())
+        self.assertEqual(data["schema_version"], "1.0")
+        self.assertIn("fresh_rank_utility_recall", data["metrics"])
+
+
+if __name__ == "__main__":
+    unittest.main()
