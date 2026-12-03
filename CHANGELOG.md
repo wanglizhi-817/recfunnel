@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 — 2026-12-04
+
+- Reject empty, malformed and request-inconsistent full-flow exports
+- Require explicit finite training features for the bundled repair protocol
+- Require disjoint non-empty train/eval data before distillation replay
+- Reframe the project around loss attribution and fixed-budget business utility instead of demo metrics
+
 ## 0.1.1 — 2026-12-03
 
 - Freeze the exact logged recall survivor set during pre-rank repair replay

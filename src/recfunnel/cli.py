@@ -7,7 +7,7 @@ from pathlib import Path
 from .attribution import diagnose_funnel
 from .demo import generate_demo
 from .io import read_csv, write_csv
-from .model import DistilledLinearRanker
+from .model import DEFAULT_FEATURES, DistilledLinearRanker
 from .replay import audit_replay_invariants, replay_same_budget
 from .report import comparison, write_html, write_json
 from .schema import validate
@@ -34,11 +34,15 @@ def diagnose(input_path: str, output_dir: str, teacher_k: int) -> dict[str, obje
 
 def distill(input_path: str, output_dir: str, teacher_k: int, epochs: int, alpha: float) -> dict[str, object]:
     rows, columns = read_csv(input_path)
-    errors = [issue for issue in validate(rows, columns) if issue["severity"] == "error"]
+    if teacher_k <= 0 or epochs <= 0 or not 0 <= alpha <= 1:
+        raise ValueError("teacher_k and epochs must be positive; alpha must be in [0, 1]")
+    errors = [issue for issue in validate(rows, columns, DEFAULT_FEATURES) if issue["severity"] == "error"]
     if errors:
         raise ValueError(json.dumps(errors, ensure_ascii=False))
     train = [row for row in rows if row.get("split") == "train" and row.get("kept_recall") == "1"]
-    evaluation = _eval_rows(rows)
+    evaluation = [row for row in rows if row.get("split") == "eval"]
+    if not train or not evaluation:
+        raise ValueError("distillation requires non-empty train recall survivors and a disjoint eval split")
     model = DistilledLinearRanker().fit(train, epochs=epochs, alpha=alpha)
     repaired = replay_same_budget(evaluation, model)
     baseline_result = diagnose_funnel(evaluation, teacher_k)

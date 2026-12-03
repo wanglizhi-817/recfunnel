@@ -87,6 +87,37 @@ class RecFunnelTests(unittest.TestCase):
         self.assertTrue(data["invariants"]["same_recall_set_per_request"])
         self.assertIn("fresh_rank_utility_recall", data["metrics"])
 
+    def test_distill_rejects_missing_features_and_eval_leakage(self):
+        path, rows = self.sample(requests=20)
+        columns = list(rows[0])
+        for row in rows:
+            row.pop("feature_price", None)
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=[column for column in columns if column != "feature_price"])
+            writer.writeheader()
+            writer.writerows(rows)
+        with self.assertRaises(ValueError):
+            distill(str(path), str(self.root / "missing"), 5, 3, 0.75)
+
+        path, rows = self.sample(requests=20)
+        for row in rows:
+            row["split"] = "train"
+        with path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        with self.assertRaisesRegex(ValueError, "disjoint eval"):
+            distill(str(path), str(self.root / "leak"), 5, 3, 0.75)
+
+    def test_schema_rejects_malformed_production_export(self):
+        _, rows = self.sample(requests=10)
+        rows[0]["teacher_score"] = "NaN"
+        rows[1]["kept_rank"] = "maybe"
+        issues = validate(rows, list(rows[0]))
+        codes = {issue["code"] for issue in issues}
+        self.assertIn("invalid_numeric", codes)
+        self.assertIn("invalid_stage_flag", codes)
+
 
 if __name__ == "__main__":
     unittest.main()
