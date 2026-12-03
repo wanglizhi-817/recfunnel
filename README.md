@@ -87,9 +87,23 @@ recfunnel diagnose artifacts/fullflow.csv --out-dir artifacts/baseline
 # Train from train split and replay only on eval, at identical budgets
 recfunnel distill artifacts/fullflow.csv --out-dir artifacts/distilled --epochs 30 --alpha .75
 
+# Add reproducible request-level confidence intervals
+recfunnel all --out-dir artifacts --bootstrap-resamples 1000 --bootstrap-seed 42
+
 # No third-party runtime dependency is required
 make test
 ```
+
+Pass `--bootstrap-resamples` to `diagnose`, `distill`, or `all` to
+include 95% percentile intervals in the JSON reports. The default of zero
+leaves intervals disabled. Each draw samples whole requests with replacement
+from the evaluation rows. The high-value threshold is recomputed per draw,
+and intervals for cohort and source stage metrics use draws where the group
+is present. Cohort and source row counts include zero when the group is
+absent from a draw. The comparison uses the same draws for both sides and
+calculates each delta before taking percentiles. These descriptive intervals
+quantify sampling uncertainty and do not establish causal validity. The model
+is held fixed during resampling.
 
 ## What RecFunnel does not claim
 

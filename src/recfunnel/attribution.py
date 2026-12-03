@@ -88,7 +88,7 @@ def budget_frontier(
     return output
 
 
-def diagnose_funnel(rows: Sequence[Mapping[str, object]], teacher_k: int = 5) -> dict[str, object]:
+def _metrics(rows: Sequence[Mapping[str, object]], teacher_k: int) -> dict[str, object]:
     stage_rows = {name: _snapshot(rows, flag, teacher_k) for name, flag in STAGES}
     total_utility = stage_rows["candidate"]["utility_mass"]
     previous = stage_rows["candidate"]
@@ -111,6 +111,11 @@ def diagnose_funnel(rows: Sequence[Mapping[str, object]], teacher_k: int = 5) ->
     for source in sorted({str(row.get("source", "unknown")) for row in rows}):
         sources[source] = _cohort(rows, lambda row, source=source: str(row.get("source")) == source, teacher_k)
 
+    return {"stages": stage_rows, "cohorts": cohorts, "sources": sources}
+
+
+def diagnose_funnel(rows: Sequence[Mapping[str, object]], teacher_k: int = 5) -> dict[str, object]:
+    metrics = _metrics(rows, teacher_k)
     lost = []
     for row in sorted(rows, key=lambda item: number(item, "utility"), reverse=True):
         if number(row, "utility") <= 0:
@@ -138,9 +143,7 @@ def diagnose_funnel(rows: Sequence[Mapping[str, object]], teacher_k: int = 5) ->
             "items": len({row.get("item_id") for row in rows}),
             "teacher_k": teacher_k,
         },
-        "stages": stage_rows,
-        "cohorts": cohorts,
-        "sources": sources,
+        **metrics,
         "lost_examples": lost,
         "frontiers": {
             "recall": budget_frontier(rows, "recall_score", None, (5, 10, 20, 40, 60), teacher_k),
