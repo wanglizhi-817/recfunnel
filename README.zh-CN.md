@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文 | [技术报告](docs/technical-report.zh-CN.md) | [接入协议](docs/industrial-protocol.md)
 
+<img src="docs/assets/recfunnel-hero.svg" alt="多阶段推荐漏斗归因流程" width="100%" />
+
 多阶段推荐漏斗损失归因工具。它回答一个具体问题：高价值候选在召回、粗排还是精排阶段被过滤，应该改模型还是扩容量。
 
 ## 业务问题

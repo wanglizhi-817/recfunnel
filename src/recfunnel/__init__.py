@@ -4,4 +4,4 @@ from .attribution import diagnose_funnel
 from .model import DistilledLinearRanker
 
 __all__ = ["diagnose_funnel", "DistilledLinearRanker"]
-__version__ = "0.1.2"
+__version__ = "0.1.3"

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-04
+
+- Restore a decision-oriented full-flow attribution diagram without demo claims
+
 ## 0.1.2 — 2026-12-04
 
 - Reject empty, malformed and request-inconsistent full-flow exports

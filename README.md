@@ -2,6 +2,8 @@
 
 English | [简体中文](README.zh-CN.md) | [Technical report](docs/technical-report.zh-CN.md) | [Integration protocol](docs/industrial-protocol.md)
 
+<img src="docs/assets/recfunnel-hero.svg" alt="Multi-stage funnel attribution flow" width="100%" />
+
 Loss attribution for multi-stage recommender funnels. It identifies whether valuable candidates are removed by retrieval, pre-ranking, or ranking, and separates model mismatch from insufficient stage capacity.
 
 ## Problem

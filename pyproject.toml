@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "recfunnel"
-version = "0.1.2"
+version = "0.1.3"
 description = "Stage-loss attribution and same-budget replay for multi-stage recommenders"
 readme = "README.md"
 requires-python = ">=3.10"
