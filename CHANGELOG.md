@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-04
+
+- Add request-paired, user-cluster bootstrap uncertainty for rank utility recall
+- Require strict replay invariants and a positive confidence lower bound for `replay_evidence_pass`
+
 ## 0.1.3 — 2026-12-04
 
 - Restore a decision-oriented full-flow attribution diagram without demo claims

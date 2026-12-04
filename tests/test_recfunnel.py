@@ -11,6 +11,7 @@ from recfunnel.demo import generate_demo
 from recfunnel.io import read_csv
 from recfunnel.model import DistilledLinearRanker
 from recfunnel.replay import audit_replay_invariants, replay_same_budget
+from recfunnel.report import _paired_rank_utility_ci
 from recfunnel.schema import validate
 
 
@@ -83,9 +84,13 @@ class RecFunnelTests(unittest.TestCase):
         path, _ = self.sample(requests=60)
         distill(str(path), str(self.root / "out"), 5, 6, 0.7)
         data = json.loads((self.root / "out" / "comparison.json").read_text())
-        self.assertEqual(data["schema_version"], "1.1")
+        self.assertEqual(data["schema_version"], "1.2")
         self.assertTrue(data["invariants"]["same_recall_set_per_request"])
         self.assertIn("fresh_rank_utility_recall", data["metrics"])
+        self.assertEqual(data["paired_uncertainty"]["bootstrap_unit"], "user")
+        baseline = json.loads((self.root / "out" / "baseline.json").read_text())
+        self.assertEqual(data["paired_uncertainty"]["requests"], baseline["summary"]["requests"])
+        self.assertIn("ci_low", data["paired_uncertainty"])
 
     def test_distill_rejects_missing_features_and_eval_leakage(self):
         path, rows = self.sample(requests=20)
@@ -117,6 +122,17 @@ class RecFunnelTests(unittest.TestCase):
         codes = {issue["code"] for issue in issues}
         self.assertIn("invalid_numeric", codes)
         self.assertIn("invalid_stage_flag", codes)
+
+    def test_paired_user_bootstrap_has_known_positive_delta(self):
+        baseline = [
+            {"request_id": "r1", "user_id": "u1", "utility": "1", "kept_rank": "0"},
+            {"request_id": "r2", "user_id": "u2", "utility": "1", "kept_rank": "0"},
+        ]
+        repaired = [dict(row, kept_rank="1") for row in baseline]
+        result = _paired_rank_utility_ci(baseline, repaired, rounds=50, seed=3)
+        self.assertAlmostEqual(result["mean_delta"], 1.0)
+        self.assertAlmostEqual(result["ci_low"], 1.0)
+        self.assertEqual(result["users"], 2)
 
 
 if __name__ == "__main__":

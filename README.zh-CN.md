@@ -58,10 +58,10 @@ recfunnel diagnose /secure/full_flow.csv \
 ```bash
 recfunnel distill /secure/full_flow.csv \
   --out-dir /secure/repaired_review \
-  --epochs 30 --alpha 0.75
+  --epochs 30 --alpha 0.75 --bootstrap 2000
 ```
 
-真实生产中应替换为业务已有的粗排/召回训练框架。内置学生只是可审计参考实现，不是推荐的工业模型。`distill` 会强制训练特征存在且有限，并要求独立的 `train`、`eval` 切分；缺失时直接拒绝执行。
+真实生产中应替换为业务已有的粗排/召回训练框架。内置学生只是可审计参考实现，不是推荐的工业模型。`distill` 会强制训练特征存在且有限，并要求独立的 `train`、`eval` 切分；缺失时直接拒绝执行。修复结果按请求配对、按用户聚类 bootstrap；只有逐请求预算不变量成立且 rank utility recall 增量置信区间下界大于 0，才输出 `replay_evidence_pass=true`。
 
 ## 上线收益口径
 

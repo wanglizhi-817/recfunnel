@@ -39,10 +39,10 @@ Use the result to decide whether to repair a stage, buy capacity, or stop becaus
 
 ```bash
 recfunnel distill /secure/full_flow.csv \
-  --out-dir /secure/repaired_review --epochs 30 --alpha 0.75
+  --out-dir /secure/repaired_review --epochs 30 --alpha 0.75 --bootstrap 2000
 ```
 
-The bundled dependency-free student validates the train → locked-recall-set → same-budget replay protocol. Replace it with the production stage model. The command rejects missing/non-finite training features and requires disjoint non-empty `train` and `eval` splits.
+The bundled dependency-free student validates the train → locked-recall-set → same-budget replay protocol. Replace it with the production stage model. The command rejects missing/non-finite training features and requires disjoint non-empty `train` and `eval` splits. Repair deltas are paired by request and bootstrapped by user; `replay_evidence_pass=true` requires strict replay invariants and a positive lower confidence bound for rank utility recall.
 
 ## Release requirements
 
